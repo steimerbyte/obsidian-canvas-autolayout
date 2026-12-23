@@ -1,0 +1,517 @@
+{
+  "nodes": [
+    {
+      "id": "grp-overview",
+      "type": "group",
+      "label": "Overview & Legend",
+      "color": "3",
+      "x": 760,
+      "y": 0,
+      "width": 720,
+      "height": 280
+    },
+    {
+      "id": "grp-edge",
+      "type": "group",
+      "label": "Edge & DNS",
+      "color": "2",
+      "x": 420,
+      "y": 400,
+      "width": 1400,
+      "height": 280
+    },
+    {
+      "id": "grp-hosts",
+      "type": "group",
+      "label": "Hosts",
+      "color": "4",
+      "x": 420,
+      "y": 800,
+      "width": 1400,
+      "height": 280
+    },
+    {
+      "id": "grp-docker",
+      "type": "group",
+      "label": "Docker & Services",
+      "color": "6",
+      "x": 0,
+      "y": 1200,
+      "width": 2240,
+      "height": 720
+    },
+    {
+      "id": "grp-web",
+      "type": "group",
+      "label": "Web Stack",
+      "color": "5",
+      "x": 40,
+      "y": 1280,
+      "width": 1060,
+      "height": 280
+    },
+    {
+      "id": "grp-data",
+      "type": "group",
+      "label": "Data Stack",
+      "color": "4",
+      "x": 1140,
+      "y": 1280,
+      "width": 1060,
+      "height": 280
+    },
+    {
+      "id": "grp-workers",
+      "type": "group",
+      "label": "Workers",
+      "color": "3",
+      "x": 580,
+      "y": 1600,
+      "width": 1060,
+      "height": 280
+    },
+    {
+      "id": "grp-ops",
+      "type": "group",
+      "label": "Monitoring & Backup",
+      "color": "1",
+      "x": 420,
+      "y": 2040,
+      "width": 1400,
+      "height": 280
+    },
+    {
+      "id": "ov-title",
+      "type": "text",
+      "text": "# Example Homelab\n**Demo canvas** · fictional data\n- Edge → hosts → apps → ops\n- Edges label traffic and data flow\n- All IPs use RFC 5737 test ranges",
+      "x": 800,
+      "y": 80,
+      "width": 300,
+      "height": 160
+    },
+    {
+      "id": "ov-legend",
+      "type": "text",
+      "text": "## Legend\n- Colors: orange edge, green hosts, purple services, cyan ops\n- **Bold** = role · `code` = literal value\n- Domains use `example.com` only",
+      "x": 1140,
+      "y": 80,
+      "width": 300,
+      "height": 160
+    },
+    {
+      "id": "router",
+      "type": "text",
+      "text": "## router\n**Gateway** `192.0.2.1`\n- WAN uplink `203.0.113.10`\n- DHCP and NAT for `192.0.2.0/24`\n- Forwards `:443` to reverse-proxy",
+      "x": 1140,
+      "y": 480,
+      "width": 300,
+      "height": 160
+    },
+    {
+      "id": "dns",
+      "type": "text",
+      "text": "## dns\n**Resolver** `192.0.2.53`\n- `*.example` → `192.0.2.10`\n- Upstream `198.51.100.53`\n- TTL 300 s · DNSSEC on",
+      "x": 1480,
+      "y": 480,
+      "width": 300,
+      "height": 160
+    },
+    {
+      "id": "proxy",
+      "type": "text",
+      "text": "## reverse-proxy\n**HTTPS** `:443` → `:8080`\n- Terminates TLS for `example.com`\n- `app.example.com` → web-app\n- `api.example.com` → api",
+      "x": 460,
+      "y": 480,
+      "width": 300,
+      "height": 160
+    },
+    {
+      "id": "tls",
+      "type": "text",
+      "text": "## tls\n**Certificate store**\n- Wildcard `*.example.com`\n- Renews automatically every 60 d\n- HSTS on · HTTP → HTTPS 301",
+      "x": 800,
+      "y": 480,
+      "width": 300,
+      "height": 160
+    },
+    {
+      "id": "node-1",
+      "type": "text",
+      "text": "## node-1\n**Compute** `192.0.2.11`\n- 4 vCPU · 8 GiB RAM\n- Runs `worker-1`\n- Metrics on `:9100`",
+      "x": 1480,
+      "y": 880,
+      "width": 300,
+      "height": 160
+    },
+    {
+      "id": "node-2",
+      "type": "text",
+      "text": "## node-2\n**Compute** `192.0.2.12`\n- 4 vCPU · 8 GiB RAM\n- Runs `worker-2`\n- Metrics on `:9100`",
+      "x": 1140,
+      "y": 880,
+      "width": 300,
+      "height": 160
+    },
+    {
+      "id": "docker-host",
+      "type": "text",
+      "text": "## docker-host\n**Container host** `192.0.2.20`\n- Docker Engine + Compose\n- Runs all service stacks\n- Metrics on `:8080`",
+      "x": 800,
+      "y": 880,
+      "width": 300,
+      "height": 160
+    },
+    {
+      "id": "storage",
+      "type": "text",
+      "text": "## storage\n**Shared data** `192.0.2.30`\n- NFS share for app data\n- 2 TiB RAID-1 array\n- Backed up nightly",
+      "x": 460,
+      "y": 880,
+      "width": 300,
+      "height": 160
+    },
+    {
+      "id": "web-app",
+      "type": "text",
+      "text": "## web-app\n**Frontend** `example.com`\n- Routed by reverse-proxy\n- Calls `api` on `:3000`\n- Sessions stored in `cache`",
+      "x": 420,
+      "y": 1360,
+      "width": 300,
+      "height": 160
+    },
+    {
+      "id": "api",
+      "type": "text",
+      "text": "## api\n**Application** `:8080`\n- Auth and request validation\n- SQL to `database` `:5432`\n- Files to `object-store`",
+      "x": 760,
+      "y": 1360,
+      "width": 300,
+      "height": 160
+    },
+    {
+      "id": "cache",
+      "type": "text",
+      "text": "## cache\n**Redis** `:6379`\n- Session store · 512 MiB\n- LRU eviction policy\n- Internal network only",
+      "x": 80,
+      "y": 1360,
+      "width": 300,
+      "height": 160
+    },
+    {
+      "id": "database",
+      "type": "text",
+      "text": "## database\n**PostgreSQL** `:5432`\n- Primary database `appdb`\n- Max 100 connections\n- Dumped nightly at `04:00`",
+      "x": 1520,
+      "y": 1360,
+      "width": 300,
+      "height": 160
+    },
+    {
+      "id": "object-store",
+      "type": "text",
+      "text": "## object-store\n**MinIO** `:9000`\n- Bucket `uploads`\n- S3-compatible API\n- 200 GiB quota",
+      "x": 1860,
+      "y": 1360,
+      "width": 300,
+      "height": 160
+    },
+    {
+      "id": "queue",
+      "type": "text",
+      "text": "## queue\n**RabbitMQ** `:5672`\n- Queue `jobs`\n- Durable messages\n- Consumed by workers",
+      "x": 1180,
+      "y": 1360,
+      "width": 300,
+      "height": 160
+    },
+    {
+      "id": "worker-1",
+      "type": "text",
+      "text": "## worker-1\n**Job runner** on `node-1`\n- Consumes `queue/jobs`\n- Writes results to `database`\n- Retries 3× with backoff",
+      "x": 960,
+      "y": 1680,
+      "width": 300,
+      "height": 160
+    },
+    {
+      "id": "worker-2",
+      "type": "text",
+      "text": "## worker-2\n**Job runner** on `node-2`\n- Consumes `queue/jobs`\n- Uploads output to `object-store`\n- Runs 2 replicas",
+      "x": 1300,
+      "y": 1680,
+      "width": 300,
+      "height": 160
+    },
+    {
+      "id": "scheduler",
+      "type": "text",
+      "text": "## scheduler\n**Cron** on `docker-host`\n- Enqueues nightly jobs at `02:00`\n- Weekly cleanup on Sundays\n- Schedules backups",
+      "x": 620,
+      "y": 1680,
+      "width": 300,
+      "height": 160
+    },
+    {
+      "id": "monitoring",
+      "type": "text",
+      "text": "## monitoring\n**Prometheus** `:9090`\n- Scrapes hosts every 15 s\n- Disk + CPU alert rules\n- Dashboards on `:3001`",
+      "x": 1480,
+      "y": 2120,
+      "width": 300,
+      "height": 160
+    },
+    {
+      "id": "logs",
+      "type": "text",
+      "text": "## logs\n**Loki** `:3100`\n- Collects container logs\n- Retention 14 days\n- Queried from dashboards",
+      "x": 1140,
+      "y": 2120,
+      "width": 300,
+      "height": 160
+    },
+    {
+      "id": "backup",
+      "type": "text",
+      "text": "## backup\n**Restic** nightly `04:00`\n- Dumps `database` first\n- Snapshots volumes\n- Keeps 7 daily · 4 weekly",
+      "x": 800,
+      "y": 2120,
+      "width": 300,
+      "height": 160
+    },
+    {
+      "id": "usb-disk",
+      "type": "text",
+      "text": "## usb-disk\n**Backup target** `198.51.100.30`\n- 4 TiB external drive\n- Mounted for backup window\n- Restore tested monthly",
+      "x": 460,
+      "y": 2120,
+      "width": 300,
+      "height": 160
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-router-dns",
+      "fromNode": "router",
+      "fromSide": "right",
+      "toNode": "dns",
+      "toSide": "left",
+      "label": "resolver 192.0.2.53"
+    },
+    {
+      "id": "e-dns-proxy",
+      "fromNode": "dns",
+      "fromSide": "left",
+      "toNode": "proxy",
+      "toSide": "right",
+      "label": "*.example → .10"
+    },
+    {
+      "id": "e-router-proxy",
+      "fromNode": "router",
+      "fromSide": "left",
+      "toNode": "proxy",
+      "toSide": "right",
+      "label": "forward :443"
+    },
+    {
+      "id": "e-proxy-tls",
+      "fromNode": "proxy",
+      "fromSide": "right",
+      "toNode": "tls",
+      "toSide": "left",
+      "label": "TLS certificate"
+    },
+    {
+      "id": "e-router-docker",
+      "fromNode": "router",
+      "fromSide": "bottom",
+      "toNode": "docker-host",
+      "toSide": "top",
+      "label": "LAN 192.0.2.0/24"
+    },
+    {
+      "id": "e-proxy-web",
+      "fromNode": "proxy",
+      "fromSide": "bottom",
+      "toNode": "web-app",
+      "toSide": "top",
+      "label": "app.example.com"
+    },
+    {
+      "id": "e-proxy-docker",
+      "fromNode": "proxy",
+      "fromSide": "bottom",
+      "toNode": "docker-host",
+      "toSide": "top",
+      "label": "upstream :8080"
+    },
+    {
+      "id": "e-node1-mon",
+      "fromNode": "node-1",
+      "fromSide": "bottom",
+      "toNode": "monitoring",
+      "toSide": "top",
+      "label": "metrics :9100"
+    },
+    {
+      "id": "e-node2-mon",
+      "fromNode": "node-2",
+      "fromSide": "bottom",
+      "toNode": "monitoring",
+      "toSide": "top",
+      "label": "metrics :9100"
+    },
+    {
+      "id": "e-docker-mon",
+      "fromNode": "docker-host",
+      "fromSide": "bottom",
+      "toNode": "monitoring",
+      "toSide": "top",
+      "label": "metrics :8080"
+    },
+    {
+      "id": "e-docker-logs",
+      "fromNode": "docker-host",
+      "fromSide": "bottom",
+      "toNode": "logs",
+      "toSide": "top",
+      "label": "container logs"
+    },
+    {
+      "id": "e-storage-backup",
+      "fromNode": "storage",
+      "fromSide": "bottom",
+      "toNode": "backup",
+      "toSide": "top",
+      "label": "volume sync"
+    },
+    {
+      "id": "e-docker-web",
+      "fromNode": "docker-host",
+      "fromSide": "bottom",
+      "toNode": "web-app",
+      "toSide": "top",
+      "label": "container host"
+    },
+    {
+      "id": "e-web-api",
+      "fromNode": "web-app",
+      "fromSide": "right",
+      "toNode": "api",
+      "toSide": "left",
+      "label": "REST /api"
+    },
+    {
+      "id": "e-web-cache",
+      "fromNode": "web-app",
+      "fromSide": "left",
+      "toNode": "cache",
+      "toSide": "right",
+      "label": "sessions"
+    },
+    {
+      "id": "e-api-db",
+      "fromNode": "api",
+      "fromSide": "right",
+      "toNode": "database",
+      "toSide": "left",
+      "label": "SQL :5432"
+    },
+    {
+      "id": "e-api-object",
+      "fromNode": "api",
+      "fromSide": "right",
+      "toNode": "object-store",
+      "toSide": "left",
+      "label": "S3 :9000"
+    },
+    {
+      "id": "e-api-queue",
+      "fromNode": "api",
+      "fromSide": "right",
+      "toNode": "queue",
+      "toSide": "left",
+      "label": "publish jobs"
+    },
+    {
+      "id": "e-queue-w1",
+      "fromNode": "queue",
+      "fromSide": "bottom",
+      "toNode": "worker-1",
+      "toSide": "top",
+      "label": "consume jobs"
+    },
+    {
+      "id": "e-queue-w2",
+      "fromNode": "queue",
+      "fromSide": "bottom",
+      "toNode": "worker-2",
+      "toSide": "top",
+      "label": "consume jobs"
+    },
+    {
+      "id": "e-scheduler-queue",
+      "fromNode": "scheduler",
+      "fromSide": "top",
+      "toNode": "queue",
+      "toSide": "bottom",
+      "label": "enqueue 02:00"
+    },
+    {
+      "id": "e-w1-db",
+      "fromNode": "worker-1",
+      "fromSide": "top",
+      "toNode": "database",
+      "toSide": "bottom",
+      "label": "write results"
+    },
+    {
+      "id": "e-w2-object",
+      "fromNode": "worker-2",
+      "fromSide": "top",
+      "toNode": "object-store",
+      "toSide": "bottom",
+      "label": "store output"
+    },
+    {
+      "id": "e-db-backup",
+      "fromNode": "database",
+      "fromSide": "bottom",
+      "toNode": "backup",
+      "toSide": "top",
+      "label": "nightly dump"
+    },
+    {
+      "id": "e-object-backup",
+      "fromNode": "object-store",
+      "fromSide": "bottom",
+      "toNode": "backup",
+      "toSide": "top",
+      "label": "bucket snapshot"
+    },
+    {
+      "id": "e-backup-usb",
+      "fromNode": "backup",
+      "fromSide": "left",
+      "toNode": "usb-disk",
+      "toSide": "right",
+      "label": "nightly 04:00"
+    },
+    {
+      "id": "e-logs-mon",
+      "fromNode": "logs",
+      "fromSide": "right",
+      "toNode": "monitoring",
+      "toSide": "left",
+      "label": "query logs"
+    },
+    {
+      "id": "e-ov-legend",
+      "fromNode": "ov-title",
+      "fromSide": "right",
+      "toNode": "ov-legend",
+      "toSide": "left",
+      "label": "reading guide"
+    }
+  ]
+}

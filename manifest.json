@@ -1,0 +1,9 @@
+{
+  "id": "canvas-autolayout",
+  "name": "Canvas Auto Layout",
+  "version": "0.1.0",
+  "minAppVersion": "1.8.0",
+  "description": "Deterministic, grid-based, edge-aware auto-layout for JSON Canvas boards with nested groups.",
+  "author": "steimerbyte",
+  "isDesktopOnly": false
+}
