@@ -10,7 +10,7 @@ export interface CanvasHistoryLike {
   current?: number;
 }
 
-/** Minimal view of Obsidian's internal Canvas object (verified against 1.16.x). */
+/** Minimal view of Obsidian's internal Canvas object (verified against 1.15.1). */
 export interface CanvasLike {
   getData?: () => CanvasDocument | string;
   setData?: (data: CanvasDocument) => void;

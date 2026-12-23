@@ -35,7 +35,7 @@ Requires Obsidian 1.8.0 or newer.
 1. Open a `.canvas` file.
 2. Open the command palette (`Ctrl/Cmd+P`) and run **Auto-layout canvas**.
 3. The board is rearranged and saved; a notice reports e.g. `Auto-layout applied: 31 nodes, 8 groups, 28 edges`.
-4. `Ctrl/Cmd+Z` restores the previous arrangement on Obsidian 1.16.x (one undo step); `Shift+1` fits the board to the viewport.
+4. `Ctrl/Cmd+Z` restores the previous arrangement on Obsidian 1.15.1 (one undo step); `Shift+1` fits the board to the viewport.
 
 If no Canvas view is active, the command shows `Open a canvas first` and changes nothing. If the board is invalid or fails validation, a notice starts with `Auto-layout failed:` and the file stays untouched.
 
@@ -66,7 +66,7 @@ Settings live under **Settings → Canvas Auto Layout**. Spacing values are roun
 - **Hierarchy comes from the existing geometry.** Cards must already sit inside their intended group; the layout never moves a card into or out of a group.
 - **Edges only get sides, not waypoints.** JSON Canvas stores `fromSide`/`toSide`, so the layout recomputes those; curve/orthogonal routing is handled by Obsidian.
 - **High `targetAspect` values produce wide, shallow rows.** That is intentional for a D2-style layout; lower `targetAspect` for a more compact board.
-- **Undo relies on Obsidian's internal Canvas API.** Verified against Obsidian 1.16.2: the command records one history step so `Ctrl/Cmd+Z` restores the pre-layout board. Older or future versions may behave differently.
+- **Undo relies on Obsidian's internal Canvas API.** Verified against Obsidian 1.15.1: the command records one history step so `Ctrl/Cmd+Z` restores the pre-layout board. Other versions may behave differently.
 - **Only the active Canvas view is laid out.** Background tabs are not touched.
 - Groups without children are kept (validation warns about them but still produces a valid layout).
 - Leaf card sizes are never changed; group sizes and positions are snapped to the grid.
